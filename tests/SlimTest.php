@@ -14,6 +14,7 @@ use ParagonIE\Sapient\CryptographyKeys\{
     SigningPublicKey,
     SigningSecretKey
 };
+use PHPUnit\Framework\Attributes\Before;
 use PHPUnit\Framework\TestCase;
 use Psr\Http\Message\StreamInterface;
 
@@ -55,6 +56,7 @@ class SlimTest extends TestCase
      * Populate the methods.
      * @before
      */
+    #[Before]
     public function before()
     {
         $this->adapter = new Slim();
