@@ -1,6 +1,7 @@
 <?php
 namespace ParagonIE\Sapient\UnitTests\Adapter;
 
+use ParagonIE\Sapient\Exception\InvalidMessageException;
 use Slim\Http\{
     Request,
     Response
@@ -14,10 +15,11 @@ use ParagonIE\Sapient\CryptographyKeys\{
     SigningPublicKey,
     SigningSecretKey
 };
-use PHPUnit\Framework\Attributes\Before;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Psr\Http\Message\StreamInterface;
 
+#[CoversClass(Slim::class)]
 class SlimTest extends TestCase
 {
     /** @var Slim */
@@ -52,12 +54,7 @@ class SlimTest extends TestCase
     /** @var SharedEncryptionKey */
     protected $sharedEncryptionKey;
 
-    /**
-     * Populate the methods.
-     * @before
-     */
-    #[Before]
-    public function before()
+    protected function setUp(): void
     {
         $this->adapter = new Slim();
         $this->clientSignSecret = SigningSecretKey::generate();
@@ -77,12 +74,9 @@ class SlimTest extends TestCase
     }
 
     /**
-     * @covers Guzzle::createSealedJsonRequest()
-     * @covers Guzzle::createSignedJsonRequest()
-     * @covers Guzzle::createSymmetricAuthenticatedJsonRequest()
-     * @covers Guzzle::createSymmetricEncryptedJsonRequest()
+     * @throws InvalidMessageException
      */
-    public function testReturnTypeForCreateRequest()
+    public function testReturnTypeForCreateRequest(): void
     {
         $this->assertInstanceOf(
             Request::class,
@@ -102,13 +96,7 @@ class SlimTest extends TestCase
         );
     }
 
-    /**
-     * @covers Guzzle::createSealedJsonResponse()
-     * @covers Guzzle::createSignedJsonResponse()
-     * @covers Guzzle::createSymmetricAuthenticatedJsonResponse()
-     * @covers Guzzle::createSymmetricEncryptedJsonResponse()
-     */
-    public function testReturnTypeForCreateResponse()
+    public function testReturnTypeForCreateResponse(): void
     {
         $this->assertInstanceOf(
             Response::class,
@@ -128,10 +116,7 @@ class SlimTest extends TestCase
         );
     }
 
-    /**
-     * @covers Guzzle::stringToStream()
-     */
-    public function testStringToStream()
+    public function testStringToStream(): void
     {
         $this->assertInstanceOf(StreamInterface::class, $this->adapter->stringToStream('test'));
     }

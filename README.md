@@ -7,8 +7,9 @@
 
 Requirements:
 
-* PHP 7+
-* Slim 3.8+
+* PHP `^8.1`
+* Slim `^3.13.2`
+* Sapient `^1.2.1`
 
 Allows you to use [Sapient](https://github.com/paragonie/sapient) with the HTTP objects provided by
 [Slim Framework](https://github.com/slimphp/Slim).

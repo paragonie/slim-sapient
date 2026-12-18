@@ -3,14 +3,14 @@
   "description": "Sapient adapter for Slim framework's HTTP implementation",
   "license": "MIT",
   "require": {
-    "php": "^7|^8",
+    "php": "^8.1",
     "ext-json": "*",
-    "paragonie/sapient": "^1",
-    "slim/slim": "^3.8"
+    "paragonie/sapient": "^1.2.1",
+    "slim/slim": "^3.13.2"
   },
   "require-dev": {
-    "phpunit/phpunit": "^6|^7|^8|^9|^10|^11|^12|^13",
-    "vimeo/psalm": "^4|^6|^7"
+    "phpunit/phpunit": "^10.5 || ^11.5 || ^12.5 || ^13.5",
+    "vimeo/psalm": "^6.21 || ^7.0"
   },
   "autoload": {
     "psr-4": {
