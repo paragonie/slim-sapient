@@ -1,6 +1,7 @@
 <?php
 namespace ParagonIE\Sapient\UnitTests\Adapter;
 
+use ParagonIE\Sapient\Exception\InvalidMessageException;
 use Slim\Http\{
     Request,
     Response
@@ -14,48 +15,26 @@ use ParagonIE\Sapient\CryptographyKeys\{
     SigningPublicKey,
     SigningSecretKey
 };
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Psr\Http\Message\StreamInterface;
 
+#[CoversClass(Slim::class)]
 class SlimTest extends TestCase
 {
-    /** @var Slim */
-    protected $adapter;
+    protected Slim $adapter;
+    protected SealingSecretKey $clientSealSecret;
+    protected SealingPublicKey $clientSealPublic;
+    protected SealingSecretKey $serverSealSecret;
+    protected SealingPublicKey $serverSealPublic;
+    protected SigningSecretKey $clientSignSecret;
+    protected SigningPublicKey $clientSignPublic;
+    protected SigningSecretKey $serverSignSecret;
+    protected SigningPublicKey $serverSignPublic;
+    protected SharedAuthenticationKey $sharedAuthenticationKey;
+    protected SharedEncryptionKey $sharedEncryptionKey;
 
-    /** @var SealingSecretKey */
-    protected $clientSealSecret;
-
-    /** @var SealingPublicKey */
-    protected $clientSealPublic;
-
-    /** @var SealingSecretKey */
-    protected $serverSealSecret;
-
-    /** @var SealingPublicKey */
-    protected $serverSealPublic;
-
-    /** @var SigningSecretKey */
-    protected $clientSignSecret;
-
-    /** @var SigningPublicKey */
-    protected $clientSignPublic;
-
-    /** @var SigningSecretKey */
-    protected $serverSignSecret;
-
-    /** @var SigningPublicKey */
-    protected $serverSignPublic;
-    /** @var SharedAuthenticationKey */
-    protected $sharedAuthenticationKey;
-
-    /** @var SharedEncryptionKey */
-    protected $sharedEncryptionKey;
-
-    /**
-     * Populate the methods.
-     * @before
-     */
-    public function before()
+    protected function setUp(): void
     {
         $this->adapter = new Slim();
         $this->clientSignSecret = SigningSecretKey::generate();
@@ -75,12 +54,9 @@ class SlimTest extends TestCase
     }
 
     /**
-     * @covers Guzzle::createSealedJsonRequest()
-     * @covers Guzzle::createSignedJsonRequest()
-     * @covers Guzzle::createSymmetricAuthenticatedJsonRequest()
-     * @covers Guzzle::createSymmetricEncryptedJsonRequest()
+     * @throws InvalidMessageException
      */
-    public function testReturnTypeForCreateRequest()
+    public function testReturnTypeForCreateRequest(): void
     {
         $this->assertInstanceOf(
             Request::class,
@@ -100,13 +76,7 @@ class SlimTest extends TestCase
         );
     }
 
-    /**
-     * @covers Guzzle::createSealedJsonResponse()
-     * @covers Guzzle::createSignedJsonResponse()
-     * @covers Guzzle::createSymmetricAuthenticatedJsonResponse()
-     * @covers Guzzle::createSymmetricEncryptedJsonResponse()
-     */
-    public function testReturnTypeForCreateResponse()
+    public function testReturnTypeForCreateResponse(): void
     {
         $this->assertInstanceOf(
             Response::class,
@@ -126,10 +96,7 @@ class SlimTest extends TestCase
         );
     }
 
-    /**
-     * @covers Guzzle::stringToStream()
-     */
-    public function testStringToStream()
+    public function testStringToStream(): void
     {
         $this->assertInstanceOf(StreamInterface::class, $this->adapter->stringToStream('test'));
     }

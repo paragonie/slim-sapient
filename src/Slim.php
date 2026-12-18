@@ -2,6 +2,7 @@
 declare(strict_types=1);
 namespace ParagonIE\Sapient\Adapter;
 
+use Override;
 use ParagonIE\ConstantTime\Base64UrlSafe;
 use ParagonIE\Sapient\Exception\{
     InvalidMessageException
@@ -28,7 +29,7 @@ use Slim\Http\{
 };
 
 /**
- * Class Slim
+ * @api
  * @package ParagonIE\Sapient\Adapter
  */
 class Slim implements AdapterInterface, ConvenienceInterface
@@ -46,6 +47,7 @@ class Slim implements AdapterInterface, ConvenienceInterface
      * @return RequestInterface
      * @throws InvalidMessageException
      */
+    #[Override]
     public function createSymmetricAuthenticatedJsonRequest(
         string $method,
         string $uri,
@@ -83,6 +85,7 @@ class Slim implements AdapterInterface, ConvenienceInterface
      * @return ResponseInterface
      * @throws InvalidMessageException
      */
+    #[Override]
     public function createSymmetricAuthenticatedJsonResponse(
         int $status,
         array $arrayToJsonify,
@@ -119,6 +122,7 @@ class Slim implements AdapterInterface, ConvenienceInterface
      * @return RequestInterface
      * @throws InvalidMessageException
      */
+    #[Override]
     public function createSymmetricEncryptedJsonRequest(
         string $method,
         string $uri,
@@ -155,6 +159,7 @@ class Slim implements AdapterInterface, ConvenienceInterface
      * @return ResponseInterface
      * @throws InvalidMessageException
      */
+    #[Override]
     public function createSymmetricEncryptedJsonResponse(
         int $status,
         array $arrayToJsonify,
@@ -191,6 +196,7 @@ class Slim implements AdapterInterface, ConvenienceInterface
      * @return RequestInterface
      * @throws InvalidMessageException
      */
+    #[Override]
     public function createSealedJsonRequest(
         string $method,
         string $uri,
@@ -227,6 +233,7 @@ class Slim implements AdapterInterface, ConvenienceInterface
      * @return ResponseInterface
      * @throws InvalidMessageException
      */
+    #[Override]
     public function createSealedJsonResponse(
         int $status,
         array $arrayToJsonify,
@@ -263,6 +270,7 @@ class Slim implements AdapterInterface, ConvenienceInterface
      * @return RequestInterface
      * @throws InvalidMessageException
      */
+    #[Override]
     public function createSignedJsonRequest(
         string $method,
         string $uri,
@@ -299,6 +307,7 @@ class Slim implements AdapterInterface, ConvenienceInterface
      * @return ResponseInterface
      * @throws InvalidMessageException
      */
+    #[Override]
     public function createSignedJsonResponse(
         int $status,
         array $arrayToJsonify,
@@ -333,6 +342,7 @@ class Slim implements AdapterInterface, ConvenienceInterface
      * @param array $headers
      * @return RequestInterface
      */
+    #[Override]
     public function createSymmetricAuthenticatedRequest(
         string $method,
         string $uri,
@@ -367,6 +377,7 @@ class Slim implements AdapterInterface, ConvenienceInterface
      * @param string $version
      * @return ResponseInterface
      */
+    #[Override]
     public function createSymmetricAuthenticatedResponse(
         int $status,
         string $body,
@@ -397,6 +408,7 @@ class Slim implements AdapterInterface, ConvenienceInterface
      * @param array $headers
      * @return RequestInterface
      */
+    #[Override]
     public function createSymmetricEncryptedRequest(
         string $method,
         string $uri,
@@ -427,6 +439,7 @@ class Slim implements AdapterInterface, ConvenienceInterface
      * @param string $version
      * @return ResponseInterface
      */
+    #[Override]
     public function createSymmetricEncryptedResponse(
         int $status,
         string $body,
@@ -454,6 +467,7 @@ class Slim implements AdapterInterface, ConvenienceInterface
      * @param array $headers
      * @return RequestInterface
      */
+    #[Override]
     public function createSealedRequest(
         string $method,
         string $uri,
@@ -485,6 +499,7 @@ class Slim implements AdapterInterface, ConvenienceInterface
      * @param string $version
      * @return ResponseInterface
      */
+    #[Override]
     public function createSealedResponse(
         int $status,
         string $body,
@@ -514,6 +529,7 @@ class Slim implements AdapterInterface, ConvenienceInterface
      * @param array $headers
      * @return RequestInterface
      */
+    #[Override]
     public function createSignedRequest(
         string $method,
         string $uri,
@@ -554,6 +570,7 @@ class Slim implements AdapterInterface, ConvenienceInterface
      * @param string $version
      * @return ResponseInterface
      */
+    #[Override]
     public function createSignedResponse(
         int $status,
         string $body,
@@ -584,6 +601,7 @@ class Slim implements AdapterInterface, ConvenienceInterface
      * @return StreamInterface
      * @throws \Error
      */
+    #[Override]
     public function stringToStream(string $input): StreamInterface
     {
         /** @var resource $stream */
