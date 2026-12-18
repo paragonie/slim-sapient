@@ -22,37 +22,17 @@ use Psr\Http\Message\StreamInterface;
 #[CoversClass(Slim::class)]
 class SlimTest extends TestCase
 {
-    /** @var Slim */
-    protected $adapter;
-
-    /** @var SealingSecretKey */
-    protected $clientSealSecret;
-
-    /** @var SealingPublicKey */
-    protected $clientSealPublic;
-
-    /** @var SealingSecretKey */
-    protected $serverSealSecret;
-
-    /** @var SealingPublicKey */
-    protected $serverSealPublic;
-
-    /** @var SigningSecretKey */
-    protected $clientSignSecret;
-
-    /** @var SigningPublicKey */
-    protected $clientSignPublic;
-
-    /** @var SigningSecretKey */
-    protected $serverSignSecret;
-
-    /** @var SigningPublicKey */
-    protected $serverSignPublic;
-    /** @var SharedAuthenticationKey */
-    protected $sharedAuthenticationKey;
-
-    /** @var SharedEncryptionKey */
-    protected $sharedEncryptionKey;
+    protected Slim $adapter;
+    protected SealingSecretKey $clientSealSecret;
+    protected SealingPublicKey $clientSealPublic;
+    protected SealingSecretKey $serverSealSecret;
+    protected SealingPublicKey $serverSealPublic;
+    protected SigningSecretKey $clientSignSecret;
+    protected SigningPublicKey $clientSignPublic;
+    protected SigningSecretKey $serverSignSecret;
+    protected SigningPublicKey $serverSignPublic;
+    protected SharedAuthenticationKey $sharedAuthenticationKey;
+    protected SharedEncryptionKey $sharedEncryptionKey;
 
     protected function setUp(): void
     {
